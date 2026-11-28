@@ -100,3 +100,27 @@ Luin app.js:n läpi 20.11.
 - W3C-validaattori löysi 22.11. virheen: Clauden lisäämää aria-expanded-attribuuttia ei saa käyttää painikkeessa, jossa on popovertarget, koska selain kertoo valikon tilan itse. Poistin sen.
 - Sivusto toimi puhelimella, ei pystynyt vierittämään vaaka suunnassa. Tumma tila ja vaalea tila toimivat myös ja kaikki napit ovat mahdollista painaa. Lomake myös toimii samallalailla kuin tietokoneen selaimellakin.
 
+## 6. E4: eläimet kurssin rajapinnasta (Claude, 28.11.2026)
+
+**Mitä yritin saada tekoälyn tekemään:** Annoin Claudelle Mikan E3-palautteen, luentojen 7 ja 8 kalvot, js-base-3- ja js-base-4-pohjat sekä rajapinnasta hakemani customer.json- ja items.json-tiedostot. Pyysin korjaamaan palautteen varoituksen ja tekemään E4:n.
+
+**Mitä sain:**
+
+- **Logo:** aria-label muutettiin Mikan ehdotuksen mukaiseksi, jolloin näkyvä teksti on mukana saavutettavassa nimessä (axe: label-content-name-mismatch).
+- **Eläimet rajapinnasta:** app.js hakee eläimet osoitteesta /items asiakasnumerolla 5 ja parametrilla lang=fi. Koodiin kirjoitetut esimerkkieläimet poistettiin.
+- **Virheet ja 429:** getJSON tarkistaa res.ok:n. getWithRetry odottaa 429-vastauksen jälkeen Retry-After-sekunnit ja yrittää enintään kolme kertaa.
+- **Eläinsivu:** sivulle tuli Näytä lisää -painike, joka seuraa nextiä, sekä "Ladataan eläimiä…" (aria-busy), tyhjän listan ilmoitus, virheviesti ja Yritä uudelleen -painike. E3:n suodatin ja järjestys toimivat ladatuille eläimille.
+- **Puuttuvat tiedot:** null-kentät jätetään pois, ja kuva poistetaan, jos se ei lataudu.
+- **Tutustumiskäynnit:** ajat ja osoite tulevat osoitteesta /customer eläin- ja yhteystietosivulle.
+- **Etusivu ja lomake:** etusivu näyttää kolme pisimpään odottanutta eläintä, ja lomakkeen eläinvalikko täyttyy rajapinnasta.
+- **Yksi tiedosto:** app.js pidettiin yhtenä tiedostona, koska E3:n tarkistus vaatii yhden .js-tiedoston.
+- **Testauksessa löytynyt virhe:** `.button`-tyyli ohitti hidden-attribuutin, joten Näytä lisää jäi näkyviin ja toi samat eläimet uudelleen. `[hidden]`-sääntö siirrettiin style.css:n loppuun.
+- **Testit:** Claude syötti sivulle lähettämäni datan Playwrightin page.route-tavalla, kuten luennon 8 tarkistin tekee. Se testasi normaalin, hitaan, tyhjän, 500-, 429- ja null-tilanteen sekä E1–E3-tarkistukset.
+
+**Mitä Claude ei voinut tehdä:** Se ei päässyt itse rajapintaan, joten se tarvitsi minulta datatiedostot. Oikean rajapinnan vastauksia ja kuvia se ei nähnyt, eikä se voinut ajaa W3C-validaattoria.
+
+**Mitä jouduin tekemään itse:**
+
+- Hain rajapinnan vastaukset omalla koneellani ja lähetin ne Claudelle. customer.json vahvisti, että asiakasnumero 5 on Tassula ry.
+
+> TÄYDENNÄ: Toimiko eläinlista live-sivulla oikean rajapinnan kanssa, ja näkyivätkö kuvat? Ajoitko validaattorin? Mitä ymmärsit fetchistä, async/awaitista ja 429-käsittelystä, ja mikä jäi epäselväksi?

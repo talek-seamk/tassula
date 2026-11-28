@@ -20,3 +20,6 @@ https://www.pexels.com/photo/gray-rabbit-583676/
 https://images.pexels.com/photos/583676/pexels-photo-583676.jpeg
 
 Kuvat on ladattu pienennettyinä; CSS rajaa niitä asetteluun sopiviksi.
+
+Eläinkorttien kuvat tulevat kurssin rajapinnasta (vectorsigma.org/briefer).
+Ne ovat rajapinnan tuottamia piirroskuvia, eivät valokuvia oikeista eläimistä.

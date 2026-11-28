@@ -9,7 +9,7 @@ Web-ohjelmoinnin harjoitustöinä toteutettu sivusto kuvitteelliselle Tassula ry
 - listing.html – eläinten suodatus (kissat, koirat ja muut) ja järjestysvalikko (pisimpään odottaneet ensin tai nimen mukaan). Tilarivi kertoo, montako eläintä näytetään. Adoptoidut eläimet piilotetaan.
 - contact.html – adoptiokyselyn tarkistus ja yhteenveto. Keskeneräinen kysely tallentuu selaimeen, ja lomakkeen voi tyhjentää.
 
-Eläintiedot ovat app.js-tiedoston alussa. Adoptoidun eläimen status muutetaan arvoon "adopted". Eläimet ovat esimerkkejä ja kuvat kuvituskuvia. Kuvien lähteet ja käyttöehdot ovat KUVAT.txt-tiedostossa.
+Eläimet ja yhdistyksen aukioloajat haetaan kurssin rajapinnasta (asiakasnumero 5). Adoptoiduksi merkityt eläimet piilotetaan automaattisesti. Etusivun ja Tietoa meistä -sivun valokuvat ovat kuvituskuvia; niiden lähteet ja käyttöehdot ovat KUVAT.txt-tiedostossa.
 
 ## Ulkoasu
 
@@ -19,7 +19,9 @@ Ulkoasun perustelut, värit ja kontrastit ovat moodboard.md-tiedostossa.
 
 ## JavaScript
 
-Kaikki sivut käyttävät yhtä app.js-tiedostoa, joka ladataan deferillä. Koodi ei käytä kirjastoja eikä onclick-attribuutteja, vaan tapahtumat kuunnellaan addEventListenerillä. Järjestysvalikko on HTML:n popover, ja kesken jäänyt adoptiokysely tallennetaan selaimen localStorageen. Tietoja ei lähetetä mihinkään palvelimelle.
+Kaikki sivut käyttävät yhtä app.js-tiedostoa, joka ladataan deferillä. Koodi ei käytä kirjastoja eikä onclick-attribuutteja, vaan tapahtumat kuunnellaan addEventListenerillä. Järjestysvalikko on HTML:n popover, ja kesken jäänyt adoptiokysely tallennetaan selaimen localStorageen. Lomakkeen tietoja ei lähetetä mihinkään palvelimelle.
+
+Eläinlista haetaan fetchillä sivu kerrallaan (Näytä lisää). Sivu kertoo latauksesta, tyhjästä tuloksesta ja virheestä, ja jos palvelin vastaa 429 (liikaa pyyntöjä), se odottaa Retry-After-sekunnit ja yrittää enintään kolme kertaa.
 
 ## Tekniikat ja saavutettavuus
 
@@ -34,4 +36,4 @@ Saavutettavuutta tukevat otsikkotasot, alt-tekstit, näppäimistökäyttö ja n�
 - ai-log.md – tekoälyn käyttö: mitä pyysin, mitä sain ja mitä tein itse.
 - KUVAT.txt – kuvien lähteet ja lisenssit.
 
-Web-ohjelmointi · E1–E3.
+Web-ohjelmointi · E1–E4.

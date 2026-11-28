@@ -27,7 +27,9 @@ Toimeksiannosta nousee neljä varsinaista ongelmaa:
 
 **Pisimpään odottaneet ensin.** Eläinlistan voi järjestää Järjestys-valikosta joko odotusajan tai nimen mukaan. Oletuksena ensin näytetään eläimet, jotka ovat odottaneet kotia pisimpään, koska niiden kodin löytyminen on yhdistykselle tärkeintä. Myös etusivu näyttää samassa järjestyksessä kolme kauimmin odottanutta. Valikko on HTML:n popover: se avautuu painikkeesta, toimii näppäimistöllä ja sulkeutuu Escillä.
 
-**Adoptoidut katoavat itsestään.** Eläinten tiedot ovat yhdessä paikassa, app.js-tiedoston alussa. Kun eläin adoptoidaan, vapaaehtoinen vaihtaa sen tilaksi "adopted", ja eläin poistuu sekä listalta että lomakkeen eläinvalikosta. Näin kukaan ei kysy jo kodin saaneesta eläimestä.
+**Adoptoidut katoavat itsestään.** Eläinten tiedot tulevat Tassulan eläinrekisteristä kurssin rajapinnan kautta, joten vapaaehtoisten ei tarvitse muokata sivuston koodia. Kun eläin merkitään rekisterissä adoptoiduksi, se poistuu sekä listalta että lomakkeen eläinvalikosta. Näin kukaan ei kysy jo kodin saaneesta eläimestä.
+
+**Lista toimii myös, kun yhteys takkuaa.** Sivu kertoo heti, että eläimiä ladataan, ja kertoo selvästi, jos lataus epäonnistuu tai jos eläimiä ei juuri nyt ole. Jos palvelimella on kiire, sivu odottaa ja yrittää uudelleen itse. Tyhjää aluetta tai sanaa "null" ei näy koskaan, ja puuttuvat tiedot, kuten ikä, jätetään pois. Kaikki tilat kerrotaan tilarivillä, jonka ruudunlukija lukee ääneen.
 
 **Adoptio näkyväksi ja turvalliseksi.** Tietoa meistä -sivulla adoptio on jaettu neljään vaiheeseen: tutustu eläimeen, lähetä adoptiokysely, tavataan ja jutellaan sekä yhteisen arjen alku. Sivu muistuttaa myös ajasta, kodista ja kuluista, jotta päätös tehdään harkiten. Sama viesti toistuu etusivulla, adoption vaiheissa ja lomakkeella: kysely ei sido adoptioon. Jokaisesta eläinkortista pääsee suoraan lomakkeelle niin, että eläin on jo valmiiksi valittuna.
 
@@ -79,5 +81,5 @@ Sivut tarkistetaan W3C-validaattorilla sekä käymällä ne läpi pelkällä nä
 Sivusto julkaistaan GitHub Pagesissa, ja muutokset tallennetaan Gitiin omina committeinaan. Seuraavat askeleet:
 
 - IT-kumppani kytkee lomakkeen yhdistyksen sähköpostiin. Lomakkeen kentät ja yhteenveto ovat jo valmiina, joten käyttöliittymään ei tarvita suuria muutoksia.
-- Esimerkkieläimet ja kuvituskuvat vaihdetaan oikeisiin eläimiin ja yhdistyksen omiin valokuviin.
-- Jos eläimiä tai päivittäjiä on myöhemmin paljon, app.js-tiedoston eläintietojen muokkaaminen voidaan korvata helpommalla ylläpitotavalla.
+- Rajapinnan piirroskuvat ja etusivun kuvituskuvat vaihdetaan yhdistyksen omiin valokuviin.
+- Tutustumiskäyntien ajat näkyvät jo rajapinnasta; myöhemmin samaan voidaan lisätä esimerkiksi tapahtumat.

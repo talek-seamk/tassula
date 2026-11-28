@@ -154,10 +154,6 @@ a {
   outline-offset: 4px;
 }
 
-[hidden] {
-  display: none;
-}
-
 /* Piilotettu näkyvistä, mutta ruudunlukija lukee */
 .sr-only {
   position: absolute;
@@ -694,10 +690,67 @@ p {
   font-weight: bold;
 }
 
-/* Tilarivi: "Näytetään 3 / 3 kotia odottavaa eläintä…" */
+/* Tilarivi: "Näytetään 4 / 10 kotia odottavaa eläintä…" */
 .listing-section [role="status"] {
   color: var(--muted);
   font-size: 0.9375rem;
+}
+
+/* ---------- E4: rajapinnasta ladattavat osat ---------- */
+
+/* Virheilmoitus tilarivillä */
+.listing-section [role="status"].is-error {
+  color: var(--error);
+  font-weight: bold;
+}
+
+/* Lista himmenee latauksen ajaksi (aria-busy kertoo saman ruudunlukijalle) */
+[aria-busy="true"] {
+  opacity: 0.6;
+}
+
+/* Korttien lisätiedot: ikä, väri ja luonne */
+.facts,
+.traits {
+  margin-bottom: var(--space-s);
+  font-size: 0.9375rem;
+}
+
+/* Lista saa fokuksen, kun Näytä lisää -painike katoaa viimeisen sivun jälkeen */
+.animal-grid:focus {
+  outline: none;
+}
+
+/* Näytä lisää ja Yritä uudelleen */
+.list-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-m);
+  margin-top: var(--space-l);
+}
+
+/* Tutustumiskäynnit /customer-tiedoista */
+.visit-info {
+  margin: var(--space-xl) 0;
+  padding: var(--space-l);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+}
+
+.visit-info h2,
+.visit-info h3 {
+  margin-top: 0;
+  font-size: 1.5rem;
+}
+
+.visit-info p:last-child {
+  margin-bottom: 0;
+}
+
+.hours-list {
+  margin: 0 0 var(--space-m);
+  padding-left: 1.25rem;
 }
 
 
@@ -1064,4 +1117,14 @@ form fieldset {
   .button {
     transition: none;
   }
+}
+
+
+/* ---------- 12. Piilotettu on piilotettu ----------
+   hidden-attribuutti piilottaa elementin, mutta luokan display-asetus
+   (esim. .button { display: inline-flex }) ohittaisi sen, jos sääntö
+   olisi aiemmin. Siksi tämä on tiedoston viimeinen sääntö. */
+
+[hidden] {
+  display: none;
 }
