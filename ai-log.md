@@ -122,5 +122,4 @@ Luin app.js:n läpi 20.11.
 **Mitä jouduin tekemään itse:**
 
 - Hain rajapinnan vastaukset omalla koneellani ja lähetin ne Claudelle. customer.json vahvisti, että asiakasnumero 5 on Tassula ry.
-
-> TÄYDENNÄ: Toimiko eläinlista live-sivulla oikean rajapinnan kanssa, ja näkyivätkö kuvat? Ajoitko validaattorin? Mitä ymmärsit fetchistä, async/awaitista ja 429-käsittelystä, ja mikä jäi epäselväksi?
+- Tarkistin W3C-Validaattorilla jokaisen sivun ja kaikki menivät validaatiosta läpi ilman ongelmia. Tarkistin myös, että kaikki uudet eläimet näkyvät sivulla, kun ne lisättiin antamasta API:sta. Sivu toimii oikean rajapinnan kanssa (ainakin pitäisi, miten tuon nyt käsitti.) Kuvat näkyvät miten pitääkin.
